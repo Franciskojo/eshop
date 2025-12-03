@@ -1,0 +1,105 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Cart{% endblock title %}
+
+{% block main-content %}
+<div class="container py-4">
+    {% if cart %}
+    <h1 class="text-center mb-4 fw-bold">Your Shopping Cart</h1>
+    <div class="row g-4">
+
+        <!-- Cart Items -->
+        <div class="col-sm-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    {% for item in cart %}
+
+                    <div class="row align-items-start gy-3 py-3 border-bottom">
+
+                        <!-- Product Image -->
+
+                        <div class="col-4 col-md-3 text-center">
+                            <img 
+                            src="{{item.product.product_image.url}}" 
+                            alt="{{ item.product.title }}"
+                            class="img-fluid rounded shadow-sm" 
+                            style="max-width: 100%; height: auto;">
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="col-8 col-md-9">
+                            <h5 class="mb-1 fw-semibold">{{ item.product.title }}</h5>
+                            <p class="text-muted small mb-2 d-none d-sm-block">
+                                {{ item.product.description|truncatewords:15 }}
+                            </p>
+
+                        
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2 small">Qty:</span>
+
+                                <a class="minus-cart btn p-0 me-2" pid="{{ item.product.id }}">
+                                    <i class="fas fa-minus-square fa-lg"></i>
+                                </a>
+                                <span class="mx-2">{{ item.quantity }}</span>
+
+                                <a class="plus-cart btn p-0 ms-2" pid="{{ item.product.id }}">
+                                    <i class="fas fa-plus-square fa-lg"></i>
+                                </a>
+                            </div>
+
+                            <div class="d-flex justify-content-between flex-wrap">
+
+                                <!-- Remove Button -->
+
+                                <a class="remove-cart btn btn-sm btn-danger mb-2" pid="{{ item.product.id }}">
+                                    Remove item
+                                </a>
+
+                                <!-- Product Price -->
+
+                                <span class="fw-bold small mb-2">
+                                    Ghc {{ item.product.discounted_price }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="mb-3 fw-bold">Order Summary</h4>
+                    <ul class="list-group mb-3">
+
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Subtotal</span>
+                            <strong id="amount">Ghc {{ amount }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Shipping</span>
+                            <strong>Ghc 30.00</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span id="totalamount">Ghc {{ totalamount }}</span>
+                        </li>
+                    </ul>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100 py-2 fw-semibold">
+                        Proceed to Checkout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <h2 class="text-center mt-5 fw-bold">Your Cart is Empty</h2>
+    {% endif %}
+</div>
+{% endblock main-content %}

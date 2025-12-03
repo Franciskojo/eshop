@@ -1,0 +1,127 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block title %}Home{% endblock title %}
+
+
+{% block banner-slider %}
+
+<div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="{% static 'app/images/banner/b1.jpg' %}" class="d-block w-100" alt="banner-slider">
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'app/images/banner/b2.jpg' %}" class="d-block w-100" alt="banner-slider">
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'app/images/banner/b3.jpg' %}" class="d-block w-100" alt="banner-slider">
+        </div>
+        <div class="carousel-item">
+            <img src="{% static 'app/images/banner/b4.jpg' %}" class="d-block w-100" alt="banner-slider">
+        </div>
+    </div>
+</div>
+{% endblock banner-slider %}
+
+{% block information %}
+<div class="container">
+    <div class="row bg-success text-center p-5 text-white border-bottom shadow">
+        <h1>Product</h1>
+        <small class="fs-5">
+            When I started my career, I genuinely believed that simply having a professional LinkedIn profile was a
+            passive guarantee for a new job or client. I thought the offers would just roll in because I uploaded my
+            resume and hit 'Connect' a few times.
+
+            Spoiler Alert: They didn't.
+
+            I quickly realized that LinkedIn is not a magic job dispenser; it's a stage and a community. You don't get
+            hired just by existing here; you get hired by showing your work.
+
+            As a full-stack developer, my strategy completely shifted: From Lurker to Creator: I stopped just scrolling
+            and started sharing insights. Every week, I share a mini-tutorial, a project breakdown, or a quick opinion
+            on a new framework.
+
+            From Connector to Contributor: Instead of blindly sending connection requests, I engage meaningfully. I
+            started congratulating others on their launches or offering technical advice in the comments of their posts.
+        </small>
+    </div>
+</div>
+{% endblock information %}
+
+{% block main-content %}
+<div class="container">
+    <H2 class="text-center">Dairy Products</H2>
+    <br /><br />
+    <div class="row container">
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="{% url 'category' 'ML' %}">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Milk</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="{% url 'category' 'ML' %}">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Milk</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="#" class="text-decoration-none">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Ghee</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="#" class="text-decoration-none">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Ghee</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="#" class="text-decoration-none">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Ghee</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4 mi-go wow fadeInUp" data-wow-duration="ls" data-row-delay="0.6s"
+            style="animation-duration: ls; animation-delay: 0.6s; animation-name: none;">
+            <div class="goodnesssec buttermilk smbg p-5 rounded shadow-sm">
+                <a href="#" class="text-decoration-none">
+                    <div class="goodnessseccont text-center">
+                        <img src="{% static 'app/images/product/buffalo-ghee.png' %}" class="img-fluid mb-2" alt="Ghee">
+                        <p class="mlkpro h5 text-dark mb-0">Ghee</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<br /><br />
+
+{% endblock main-content %}
